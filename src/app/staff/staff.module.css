@@ -1,0 +1,160 @@
+.pageWrap {
+  padding: 36px 0 64px;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pageTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.pageSub {
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.tabRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.tabBtn {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  color: var(--ink-secondary);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.tabBtnActive {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #fffdf9;
+}
+
+.orderGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.orderCard {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.pickupNum {
+  font-family: var(--font-serif-tc), serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.customerMeta {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  background-color: var(--bg-warm);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+}
+
+.itemsBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.orderFooter {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Stock Management */
+.stockWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stockSection {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.stockCategoryTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.stockList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stockRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+}
+
+.stockName {
+  font-weight: 700;
+  font-size: 0.93rem;
+}
+
+.stockPrice {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 820px) {
+  .orderGrid,
+  .stockList {
+    grid-template-columns: 1fr;
+  }
+}

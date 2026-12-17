@@ -1,0 +1,206 @@
+.pageWrap {
+  padding: 36px 0 64px;
+}
+
+.ticketShell {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ticketBanner {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticketEyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-jade);
+  letter-spacing: 0.06em;
+}
+
+.pickupCode {
+  font-family: var(--font-serif-tc), serif;
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  font-weight: 700;
+  color: var(--brand-primary);
+  line-height: 1;
+  margin: 4px 0;
+}
+
+.pickupMeta {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
+.trackerCard {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.trackerGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stepBox {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  padding: 14px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.58;
+}
+
+.stepBoxDone {
+  opacity: 1;
+  border-color: var(--accent-jade);
+  background-color: var(--accent-jade-soft);
+}
+
+.stepBoxActive {
+  opacity: 1;
+  border-color: var(--brand-primary);
+  background-color: var(--brand-soft);
+}
+
+.stepNum {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepLabel {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.demoControls {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.receiptCard {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  font-size: 0.9rem;
+}
+
+.infoLabel {
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+}
+
+.infoValue {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.itemRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.itemName {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.itemMeta {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.summaryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+}
+
+.summaryLine {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.summaryTotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  padding-top: 6px;
+}
+
+@media (max-width: 680px) {
+  .trackerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+  .ticketBanner,
+  .trackerCard,
+  .receiptCard {
+    padding: 20px 16px;
+  }
+}
