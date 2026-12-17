@@ -1,28 +1,33 @@
 :root {
-  --bg-canvas: #faf6f0;
-  --bg-card: #fffdf9;
-  --bg-warm: #f3ebe0;
+  --bg-canvas: #f8f9fb;
+  --bg-card: #ffffff;
+  --bg-warm: #f2f4f7;
   --bg-elevated: #ffffff;
-  --ink-primary: #231c18;
-  --ink-secondary: #68594f;
-  --ink-muted: #8a796e;
-  --brand-primary: #8b2e24;
-  --brand-hover: #6e2119;
-  --brand-soft: #f7e9e6;
-  --accent-amber: #c47f2a;
-  --accent-amber-soft: #fbf1e2;
-  --accent-jade: #2f634f;
-  --accent-jade-soft: #e7f2ec;
-  --border-subtle: #e7ddd1;
-  --border-strong: #d3c4b3;
-  --shadow-sm: 0 2px 10px rgba(35, 28, 24, 0.05);
-  --shadow-md: 0 10px 28px rgba(35, 28, 24, 0.08);
-  --shadow-lg: 0 18px 46px rgba(35, 28, 24, 0.14);
+  --ink-primary: #14161a;
+  --ink-secondary: #525b68;
+  --ink-muted: #848e9c;
+  --brand-primary: #18181b;
+  --brand-hover: #2d2d35;
+  --brand-soft: #f4f4f6;
+  --accent-coral: #e05d3a;
+  --accent-coral-hover: #c94b2a;
+  --accent-coral-soft: #fff2ee;
+  --accent-amber: #d97706;
+  --accent-amber-soft: #fffbeb;
+  --accent-jade: #0f8a61;
+  --accent-jade-soft: #ecfdf5;
+  --accent-ice: #2563eb;
+  --accent-ice-soft: #eff6ff;
+  --border-subtle: #eaecef;
+  --border-strong: #d5dae2;
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.16);
   --radius-sm: 8px;
   --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-lg: 20px;
   --radius-pill: 999px;
-  --header-height: 72px;
+  --header-height: 68px;
 }
 
 *,
@@ -42,19 +47,10 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(
-      circle at 12% 18%,
-      rgba(196, 127, 42, 0.06) 0%,
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 88% 82%,
-      rgba(139, 46, 36, 0.05) 0%,
-      transparent 45%
-    );
+  background-image: none;
   color: var(--ink-primary);
-  font-family: var(--font-dm-sans), var(--font-sans-tc), -apple-system, BlinkMacSystemFont,
-    'PingFang HK', 'Microsoft JhengHei', sans-serif;
+  font-family: var(--font-jakarta), var(--font-sans-tc), var(--font-dm-sans),
+    -apple-system, BlinkMacSystemFont, 'PingFang HK', 'Microsoft JhengHei', sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -66,9 +62,9 @@ main {
 h1,
 h2,
 h3,
-.font-serif {
-  font-family: var(--font-serif-tc), 'Noto Serif TC', 'PMingLiU', serif;
-  letter-spacing: 0.02em;
+.font-display {
+  font-family: var(--font-jakarta), var(--font-sans-tc), sans-serif;
+  letter-spacing: -0.02em;
   margin-top: 0;
 }
 
@@ -93,7 +89,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-primary);
+  outline: 2px solid var(--accent-coral);
   outline-offset: 2px;
 }
 
@@ -123,7 +119,7 @@ button {
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   padding: 11px 22px;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
   line-height: 1.2;
   transition: transform 0.16s ease, background-color 0.18s ease,
@@ -141,13 +137,24 @@ button {
 
 .btn-primary {
   background-color: var(--brand-primary);
-  color: #fffdf9;
-  box-shadow: 0 4px 12px rgba(139, 46, 36, 0.22);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.14);
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--brand-hover);
-  box-shadow: 0 6px 16px rgba(139, 46, 36, 0.28);
+  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.2);
+}
+
+.btn-accent {
+  background-color: var(--accent-coral);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(224, 93, 58, 0.24);
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--accent-coral-hover);
+  box-shadow: 0 6px 18px rgba(224, 93, 58, 0.32);
 }
 
 .btn-secondary {
@@ -173,21 +180,21 @@ button {
 
 .btn-jade {
   background-color: var(--accent-jade);
-  color: #fffdf9;
+  color: #ffffff;
 }
 
 .btn-jade:hover:not(:disabled) {
-  background-color: #244e3e;
+  background-color: #0c7250;
 }
 
 .btn-sm {
   padding: 7px 14px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
 }
 
 .btn-lg {
-  padding: 14px 28px;
-  font-size: 1rem;
+  padding: 13px 26px;
+  font-size: 0.98rem;
 }
 
 /* Shared Form Elements */
@@ -221,7 +228,7 @@ button {
 .field-textarea:focus {
   outline: none;
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(139, 46, 36, 0.12);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
 }
 
 .field-textarea {
@@ -231,9 +238,9 @@ button {
 
 .alert-error {
   border-radius: var(--radius-sm);
-  background-color: var(--brand-soft);
-  border: 1px solid rgba(139, 46, 36, 0.25);
-  color: var(--brand-hover);
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
   padding: 11px 14px;
   font-size: 0.9rem;
   font-weight: 500;
@@ -242,7 +249,7 @@ button {
 .alert-success {
   border-radius: var(--radius-sm);
   background-color: var(--accent-jade-soft);
-  border: 1px solid rgba(47, 99, 79, 0.25);
+  border: 1px solid #a7f3d0;
   color: var(--accent-jade);
   padding: 11px 14px;
   font-size: 0.9rem;
@@ -263,12 +270,12 @@ button {
 
 .status-confirmed {
   background-color: var(--accent-amber-soft);
-  color: #8f5714;
+  color: #b45309;
 }
 
 .status-preparing {
-  background-color: var(--brand-soft);
-  color: var(--brand-primary);
+  background-color: var(--accent-coral-soft);
+  color: var(--accent-coral-hover);
 }
 
 .status-ready {
@@ -283,8 +290,8 @@ button {
 
 .status-pending_payment,
 .status-cancelled {
-  background-color: #efefef;
-  color: #666;
+  background-color: #f3f4f6;
+  color: #6b7280;
 }
 
 /* Toast Notification */
@@ -292,7 +299,7 @@ button {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  z-index: 1200;
+  z-index: 2200;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -301,8 +308,8 @@ button {
 
 .toast-item {
   pointer-events: auto;
-  background-color: var(--ink-primary);
-  color: #fffdf9;
+  background-color: var(--brand-primary);
+  color: #ffffff;
   padding: 12px 18px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
@@ -315,7 +322,7 @@ button {
 }
 
 .toast-item-error {
-  background-color: var(--brand-primary);
+  background-color: #b91c1c;
 }
 
 @keyframes toastSlideIn {

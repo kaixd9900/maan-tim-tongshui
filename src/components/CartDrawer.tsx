@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
@@ -22,18 +23,24 @@ export default function CartDrawer() {
 
   useEffect(() => {
     if (!isDrawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeDrawer();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isDrawerOpen, closeDrawer]);
 
-  if (!isDrawerOpen) return null;
+  if (!isDrawerOpen || typeof document === 'undefined') return null;
 
   const estimatedPoints = Math.floor(subtotal / 10);
 
-  return (
+  return createPortal(
     <div
       className={styles.backdrop}
       onClick={(e) => {
@@ -69,7 +76,7 @@ export default function CartDrawer() {
               <p>揀碗熱辣辣黑芝麻糊或者冰涼楊枝甘露，大約 15 分鐘即可到店自取。</p>
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-accent"
                 onClick={closeDrawer}
               >
                 去睇糖水餐牌
@@ -177,7 +184,7 @@ export default function CartDrawer() {
 
             <Link
               href="/checkout"
-              className="btn btn-primary btn-lg"
+              className="btn btn-accent btn-lg"
               onClick={closeDrawer}
               id="cart-checkout-link"
               style={{ width: '100%' }}
@@ -204,6 +211,7 @@ export default function CartDrawer() {
           </div>
         )}
       </aside>
-    </div>
+    </div>,
+    document.body
   );
 }

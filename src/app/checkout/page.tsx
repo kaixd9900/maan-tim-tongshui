@@ -351,15 +351,15 @@ export default function CheckoutPage() {
                     <div className={styles.fpsQrBox} aria-label="FPS 轉數快模擬二維碼">
                       <svg viewBox="0 0 100 100" width="96" height="96">
                         <rect width="100" height="100" fill="#fff" />
-                        <rect x="6" y="6" width="28" height="28" fill="none" stroke="#231c18" strokeWidth="5" />
-                        <rect x="14" y="14" width="12" height="12" fill="#8b2e24" />
-                        <rect x="66" y="6" width="28" height="28" fill="none" stroke="#231c18" strokeWidth="5" />
-                        <rect x="74" y="14" width="12" height="12" fill="#8b2e24" />
-                        <rect x="6" y="66" width="28" height="28" fill="none" stroke="#231c18" strokeWidth="5" />
-                        <rect x="14" y="74" width="12" height="12" fill="#8b2e24" />
+                        <rect x="6" y="6" width="28" height="28" fill="none" stroke="#14161a" strokeWidth="5" />
+                        <rect x="14" y="14" width="12" height="12" fill="#e05d3a" />
+                        <rect x="66" y="6" width="28" height="28" fill="none" stroke="#14161a" strokeWidth="5" />
+                        <rect x="74" y="14" width="12" height="12" fill="#e05d3a" />
+                        <rect x="6" y="66" width="28" height="28" fill="none" stroke="#14161a" strokeWidth="5" />
+                        <rect x="14" y="74" width="12" height="12" fill="#e05d3a" />
                         <path
                           d="M42 10h8v14h-8zM42 32h16v8H42zM10 44h18v8H10zM38 46h22v12H38zM68 44h22v8H68zM46 66h12v12H46zM66 66h24v8H66zM66 80h10v14H66zM82 82h12v12H82z"
-                          fill="#231c18"
+                          fill="#14161a"
                         />
                       </svg>
                     </div>
@@ -370,7 +370,7 @@ export default function CheckoutPage() {
                       </div>
                       <div>
                         <strong>應付金額：</strong>
-                        <span className="tabular-nums" style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>
+                        <span className="tabular-nums" style={{ color: 'var(--accent-coral)', fontWeight: 700 }}>
                           HK${totalHkd}
                         </span>
                       </div>
@@ -389,7 +389,7 @@ export default function CheckoutPage() {
                     </div>
                     <div>
                       <strong>付款金額：</strong>
-                      <span className="tabular-nums" style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>
+                      <span className="tabular-nums" style={{ color: 'var(--accent-coral)', fontWeight: 700 }}>
                         HK${totalHkd}
                       </span>
                     </div>
@@ -577,7 +577,7 @@ export default function CheckoutPage() {
 
             <button
               type="submit"
-              className="btn btn-primary btn-lg tabular-nums"
+              className="btn btn-accent btn-lg tabular-nums"
               disabled={submitting}
               id="checkout-confirm-btn"
               style={{ width: '100%' }}

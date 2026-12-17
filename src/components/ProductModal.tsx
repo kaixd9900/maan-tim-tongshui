@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
@@ -43,11 +44,17 @@ export default function ProductModal({
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [onClose]);
 
   const chosenToppings = toppings.filter((t) => selectedToppingIds.includes(t.id));
@@ -77,11 +84,11 @@ export default function ProductModal({
       note: note.trim(),
       quantity,
     });
-    showToast(`已將「${product.name_zh}」加入外賣車`);
+    showToast(`已將「${product.name_zh}（${TEMP_LABELS[temperature]}・${sweetness}）」加入外賣車`);
     onClose();
   };
 
-  return (
+  const modalNode = (
     <div
       className={styles.backdrop}
       onClick={(e) => {
@@ -134,52 +141,63 @@ export default function ProductModal({
             <div className={styles.section}>
               <div className={styles.sectionTitle}>
                 <span>溫度選擇</span>
-                <span className={styles.sectionHint}>必選</span>
+                <span className={styles.sectionHint} id="modal-selected-temp">
+                  已選：{TEMP_LABELS[temperature]}
+                </span>
               </div>
               <div className={styles.pillRow}>
-                {product.allowed_temps.map((temp) => (
-                  <button
-                    key={temp}
-                    type="button"
-                    className={`${styles.choiceBtn} ${
-                      temperature === temp ? styles.choiceBtnActive : ''
-                    }`}
-                    onClick={() => setTemperature(temp)}
-                  >
-                    {temp === 'hot' ? '🔥 ' : '🧊 '}
-                    {TEMP_LABELS[temp]}
-                  </button>
-                ))}
+                {product.allowed_temps.map((temp) => {
+                  const isActive = temperature === temp;
+                  return (
+                    <button
+                      key={temp}
+                      type="button"
+                      aria-pressed={isActive}
+                      className={`${styles.choiceBtn} ${
+                        isActive ? styles.choiceBtnActive : ''
+                      }`}
+                      onClick={() => setTemperature(temp)}
+                    >
+                      {isActive ? '✓ ' : ''}
+                      {TEMP_LABELS[temp]}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <div className={styles.section}>
               <div className={styles.sectionTitle}>
                 <span>甜度選擇</span>
-                <span className={styles.sectionHint}>
-                  {user ? `已套用會員預設：${user.default_sweetness}` : '必選'}
+                <span className={styles.sectionHint} id="modal-selected-sweetness">
+                  已選：{sweetness}
                 </span>
               </div>
               <div className={styles.pillRow}>
-                {SWEETNESS_OPTIONS.map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    className={`${styles.choiceBtn} ${
-                      sweetness === opt ? styles.choiceBtnActive : ''
-                    }`}
-                    onClick={() => setSweetness(opt)}
-                  >
-                    {opt}
-                  </button>
-                ))}
+                {SWEETNESS_OPTIONS.map((opt) => {
+                  const isActive = sweetness === opt;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      aria-pressed={isActive}
+                      className={`${styles.choiceBtn} ${
+                        isActive ? styles.choiceBtnActive : ''
+                      }`}
+                      onClick={() => setSweetness(opt)}
+                    >
+                      {isActive ? '✓ ' : ''}
+                      {opt}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <div className={styles.section}>
               <div className={styles.sectionTitle}>
                 <span>加配手作配料</span>
-                <span className={styles.sectionHint}>可複選</span>
+                <span className={styles.sectionHintMuted}>可複選</span>
               </div>
               <div className={styles.toppingGrid}>
                 {toppings.map((topping) => {
@@ -188,6 +206,7 @@ export default function ProductModal({
                     <button
                       key={topping.id}
                       type="button"
+                      aria-pressed={active}
                       className={`${styles.toppingCard} ${
                         active ? styles.toppingCardActive : ''
                       }`}
@@ -209,7 +228,7 @@ export default function ProductModal({
             <div className={styles.section}>
               <label htmlFor="product-item-note" className={styles.sectionTitle}>
                 <span>特別要求（選填）</span>
-                <span className={styles.sectionHint}>例如：另上花奶 / 走冰</span>
+                <span className={styles.sectionHintMuted}>例如：另上花奶 / 走冰</span>
               </label>
               <input
                 id="product-item-note"
@@ -247,7 +266,7 @@ export default function ProductModal({
 
           <button
             type="button"
-            className={`btn btn-primary btn-lg ${styles.addCta} tabular-nums`}
+            className={`btn btn-accent btn-lg ${styles.addCta} tabular-nums`}
             onClick={handleAddToCart}
             id="modal-add-to-cart-btn"
           >
@@ -257,4 +276,7 @@ export default function ProductModal({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return null;
+  return createPortal(modalNode, document.body);
 }

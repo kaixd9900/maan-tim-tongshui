@@ -31,10 +31,10 @@
 }
 
 .pickupCode {
-  font-family: var(--font-serif-tc), serif;
+  font-family: var(--font-jakarta), var(--font-sans-tc), sans-serif;
   font-size: clamp(2.8rem, 6vw, 4rem);
-  font-weight: 700;
-  color: var(--brand-primary);
+  font-weight: 800;
+  color: var(--accent-coral);
   line-height: 1;
   margin: 4px 0;
 }
@@ -80,8 +80,8 @@
 
 .stepBoxActive {
   opacity: 1;
-  border-color: var(--brand-primary);
-  background-color: var(--brand-soft);
+  border-color: var(--accent-coral);
+  background-color: var(--accent-coral-soft);
 }
 
 .stepNum {
@@ -126,7 +126,7 @@
 }
 
 .cardTitle {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   margin: 0;
   padding-bottom: 10px;
@@ -186,8 +186,8 @@
   display: flex;
   justify-content: space-between;
   font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--brand-primary);
+  font-weight: 800;
+  color: var(--accent-coral);
   padding-top: 6px;
 }
 

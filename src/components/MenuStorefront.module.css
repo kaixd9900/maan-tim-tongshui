@@ -1,5 +1,5 @@
 .heroSection {
-  padding: 28px 0 24px;
+  padding: 24px 0 22px;
 }
 
 .heroCard {
@@ -21,22 +21,23 @@
 }
 
 .heroEyebrow {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  color: var(--brand-primary);
-  letter-spacing: 0.08em;
+  color: var(--accent-coral);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .heroTitle {
   font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-  font-weight: 700;
-  line-height: 1.24;
+  font-weight: 800;
+  line-height: 1.22;
   color: var(--ink-primary);
   margin: 0;
 }
 
 .heroLead {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--ink-secondary);
   line-height: 1.7;
   margin: 0;
@@ -45,7 +46,7 @@
 .heroMetaRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   padding-top: 2px;
 }
 
@@ -57,14 +58,14 @@
   border-radius: var(--radius-pill);
   background-color: var(--bg-warm);
   color: var(--ink-primary);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-top: 6px;
 }
 
@@ -86,41 +87,44 @@
   position: sticky;
   top: var(--header-height);
   z-index: 800;
-  background-color: rgba(250, 246, 240, 0.95);
-  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 14px 0;
+  padding: 12px 0;
 }
 
 .filterTopRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 .searchBox {
   position: relative;
-  flex: 1 1 320px;
+  flex: 1 1 auto;
+  min-width: 220px;
   max-width: 420px;
 }
 
 .searchInput {
   width: 100%;
-  padding: 10px 36px 10px 14px;
+  padding: 9px 36px 9px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
-  background-color: var(--bg-card);
+  background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .searchInput:focus {
   outline: none;
+  background-color: var(--bg-card);
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(139, 46, 36, 0.1);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
 }
 
 .clearSearchBtn {
@@ -142,14 +146,20 @@
   gap: 8px;
 }
 
+.quickFilters::-webkit-scrollbar {
+  display: none;
+}
+
 .quickPill {
   padding: 7px 13px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-card);
   color: var(--ink-secondary);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
@@ -159,9 +169,9 @@
 }
 
 .quickPillActive {
-  background-color: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: #fffdf9;
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
 }
 
 .categoryTabs {
@@ -169,38 +179,43 @@
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 2px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.categoryTabs::-webkit-scrollbar {
+  display: none;
 }
 
 .categoryTab {
-  padding: 8px 15px;
+  padding: 7px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-card);
+  background-color: var(--bg-canvas);
   color: var(--ink-secondary);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
 .categoryTab:hover {
   border-color: var(--brand-primary);
-  color: var(--brand-primary);
+  color: var(--ink-primary);
 }
 
 .categoryTabActive {
-  background-color: var(--brand-primary);
-  border-color: var(--brand-primary);
-  color: #fffdf9;
+  background-color: var(--accent-coral);
+  border-color: var(--accent-coral);
+  color: #ffffff;
 }
 
 /* Menu Sections */
 .menuMain {
-  padding: 32px 0 12px;
+  padding: 28px 0 12px;
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 40px;
 }
 
 .categorySection {
@@ -220,8 +235,8 @@
 }
 
 .categoryTitle {
-  font-size: 1.48rem;
-  font-weight: 700;
+  font-size: 1.42rem;
+  font-weight: 800;
   color: var(--ink-primary);
   margin: 0;
   display: flex;
@@ -231,13 +246,13 @@
 
 .categoryEn {
   font-family: var(--font-dm-sans), sans-serif;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--ink-muted);
 }
 
 .categoryDesc {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--ink-secondary);
   margin: 0;
 }
@@ -256,6 +271,7 @@
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
@@ -266,7 +282,8 @@
 }
 
 .productCardSoldOut {
-  opacity: 0.72;
+  opacity: 0.68;
+  cursor: not-allowed;
 }
 
 .cardImageWrap {
@@ -292,25 +309,26 @@
   position: absolute;
   top: 10px;
   left: 10px;
-  background-color: rgba(35, 28, 24, 0.84);
-  color: #fffdf9;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--ink-primary);
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
 }
 
 .soldOutOverlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(35, 28, 24, 0.45);
+  background-color: rgba(20, 22, 26, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .soldOutLabel {
-  background-color: #fffdf9;
+  background-color: #ffffff;
   color: var(--ink-primary);
   padding: 6px 14px;
   border-radius: var(--radius-pill);
@@ -334,7 +352,7 @@
 }
 
 .cardTitle {
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 700;
   color: var(--ink-primary);
   margin: 0;
@@ -342,13 +360,13 @@
 }
 
 .cardEn {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--ink-muted);
   margin-top: 2px;
 }
 
 .cardDesc {
-  font-size: 0.87rem;
+  font-size: 0.86rem;
   color: var(--ink-secondary);
   line-height: 1.55;
   margin: 0;
@@ -363,12 +381,20 @@
 }
 
 .tempPill {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-warm);
-  color: var(--ink-secondary);
+}
+
+.tempHot {
+  background-color: var(--accent-coral-soft);
+  color: var(--accent-coral-hover);
+}
+
+.tempCold {
+  background-color: var(--accent-ice-soft);
+  color: var(--accent-ice);
 }
 
 .cardFooter {
@@ -383,8 +409,8 @@
 
 .cardPrice {
   font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--brand-primary);
+  font-weight: 800;
+  color: var(--ink-primary);
 }
 
 .emptySearch {
@@ -420,12 +446,25 @@
     grid-template-columns: 1fr;
     gap: 14px;
   }
+  .filterBarWrap {
+    padding: 10px 0;
+  }
   .filterTopRow {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
+    margin-bottom: 8px;
   }
   .searchBox {
+    flex: none;
+    width: 100%;
+    min-width: 0;
     max-width: none;
+  }
+  .quickFilters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
   .heroContent {
     padding: 22px 18px;

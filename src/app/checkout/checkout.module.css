@@ -7,8 +7,8 @@
 }
 
 .pageTitle {
-  font-size: 1.85rem;
-  font-weight: 700;
+  font-size: 1.82rem;
+  font-weight: 800;
   margin-bottom: 6px;
 }
 
@@ -37,7 +37,7 @@
 }
 
 .sectionTitle {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   margin: 0;
   padding-bottom: 10px;
@@ -45,7 +45,8 @@
 }
 
 .shopCard {
-  background-color: var(--bg-warm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 14px 16px;
   display: flex;
@@ -74,7 +75,8 @@
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   background-color: var(--accent-amber-soft);
-  color: #7c4b11;
+  border: 1px solid #fde68a;
+  color: #b45309;
   font-size: 0.86rem;
   display: flex;
   justify-content: space-between;
@@ -91,18 +93,19 @@
 .toggleBtn {
   padding: 11px 14px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
+  border: 1.5px solid var(--border-strong);
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   font-size: 0.9rem;
   font-weight: 600;
   text-align: center;
+  transition: all 0.15s ease;
 }
 
 .toggleBtnActive {
-  background-color: var(--brand-soft);
+  background-color: var(--brand-primary);
   border-color: var(--brand-primary);
-  color: var(--brand-primary);
+  color: #ffffff;
 }
 
 /* Payment Method Selector */
@@ -115,7 +118,7 @@
 .payOption {
   padding: 12px 14px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
+  border: 1.5px solid var(--border-strong);
   background-color: var(--bg-canvas);
   text-align: left;
   display: flex;
@@ -129,9 +132,9 @@
 }
 
 .payOptionActive {
-  background-color: var(--brand-soft);
-  border-color: var(--brand-primary);
-  box-shadow: 0 0 0 2px rgba(139, 46, 36, 0.12);
+  background-color: var(--accent-coral-soft);
+  border-color: var(--accent-coral);
+  box-shadow: 0 0 0 2px rgba(224, 93, 58, 0.12);
 }
 
 .payOptionTitle {
@@ -255,7 +258,8 @@
 
 .grandTotalPrice {
   font-size: 1.45rem;
-  color: var(--brand-primary);
+  font-weight: 800;
+  color: var(--accent-coral);
 }
 
 .emptyCartCard {

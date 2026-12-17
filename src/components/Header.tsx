@@ -40,8 +40,8 @@ export default function Header() {
               </svg>
             </span>
             <span className={styles.brandText}>
-              <span className={styles.brandTitle}>晚甜・港式糖水</span>
-              <span className={styles.brandSub}>MAAN TIM TONG SHUI</span>
+              <span className={styles.brandTitle}>晚甜糖水</span>
+              <span className={styles.brandSub}>MAAN TIM · HK DESSERT</span>
             </span>
           </Link>
           <span className={styles.branchTag}>旺角店・外賣自取</span>
@@ -50,7 +50,9 @@ export default function Header() {
         <nav className={styles.navActions} aria-label="主導覽">
           <Link
             href="/"
-            className={`${styles.navLink} ${pathname === '/' ? styles.navLinkActive : ''}`}
+            className={`${styles.navLink} ${styles.navLinkHomeMobile} ${
+              pathname === '/' ? styles.navLinkActive : ''
+            }`}
           >
             餐牌落單
           </Link>

@@ -24,21 +24,21 @@ function readCartFromStorage(): CartItem[] {
     cachedItems = Array.isArray(parsed) ? (parsed as CartItem[]) : EMPTY_CART;
     return cachedItems;
   } catch {
-    return EMPTY_CART;
+    return cachedItems;
   }
 }
 
 function writeCartToStorage(nextItems: CartItem[]): void {
   if (typeof window === 'undefined') return;
+  const raw = JSON.stringify(nextItems);
+  cachedRaw = raw;
+  cachedItems = nextItems;
   try {
-    const raw = JSON.stringify(nextItems);
     window.localStorage.setItem(STORAGE_KEY, raw);
-    cachedRaw = raw;
-    cachedItems = nextItems;
-    window.dispatchEvent(new Event(CART_EVENT));
   } catch {
-    // ignore storage errors
+    // Fallback to in-memory cachedItems when localStorage is blocked (e.g. sandboxed iframe)
   }
+  window.dispatchEvent(new Event(CART_EVENT));
 }
 
 function subscribeCart(callback: () => void): () => void {

@@ -18,7 +18,7 @@
 
 .welcomeTitle {
   font-size: 1.65rem;
-  font-weight: 700;
+  font-weight: 800;
   margin-bottom: 4px;
 }
 
@@ -35,24 +35,24 @@
 
 .pointsCard {
   background-color: var(--accent-amber-soft);
-  border: 1px solid rgba(196, 127, 42, 0.28);
+  border: 1px solid #fde68a;
   padding: 12px 20px;
   border-radius: var(--radius-md);
   text-align: center;
 }
 
 .pointsNum {
-  font-family: var(--font-serif-tc), serif;
+  font-family: var(--font-jakarta), var(--font-sans-tc), sans-serif;
   font-size: 1.75rem;
-  font-weight: 700;
-  color: #844e10;
+  font-weight: 800;
+  color: #b45309;
   line-height: 1.1;
 }
 
 .pointsLabel {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #844e10;
+  color: #b45309;
 }
 
 .layoutGrid {
@@ -71,7 +71,7 @@
 }
 
 .cardTitle {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   margin: 0 0 16px;
   padding-bottom: 10px;
@@ -103,7 +103,7 @@
 .tabBtnActive {
   background-color: var(--brand-primary);
   border-color: var(--brand-primary);
-  color: #fffdf9;
+  color: #ffffff;
 }
 
 .orderList {
@@ -131,9 +131,9 @@
 }
 
 .pickupTag {
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.05rem;
-  color: var(--brand-primary);
+  color: var(--accent-coral);
 }
 
 .orderItemsText {
@@ -186,7 +186,7 @@
 
 .deltaNeg {
   font-weight: 700;
-  color: var(--brand-primary);
+  color: var(--accent-coral);
 }
 
 @media (max-width: 860px) {

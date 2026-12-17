@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { DM_Sans, Noto_Sans_TC, Noto_Serif_TC } from 'next/font/google';
+import { DM_Sans, Noto_Sans_TC, Plus_Jakarta_Sans } from 'next/font/google';
 import CartDrawer from '@/components/CartDrawer';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -8,10 +8,10 @@ import { CartProvider } from '@/context/CartContext';
 import { ToastProvider } from '@/context/ToastContext';
 import './globals.css';
 
-const notoSerifTc = Noto_Serif_TC({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['500', '700'],
-  variable: '--font-serif-tc',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
@@ -43,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-HK"
-      className={`${notoSerifTc.variable} ${notoSansTc.variable} ${dmSans.variable}`}
+      className={`${plusJakartaSans.variable} ${notoSansTc.variable} ${dmSans.variable}`}
     >
       <body>
         <ToastProvider>

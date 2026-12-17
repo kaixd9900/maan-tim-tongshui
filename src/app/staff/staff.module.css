@@ -13,7 +13,7 @@
 
 .pageTitle {
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 800;
   margin-bottom: 4px;
 }
 
@@ -42,7 +42,7 @@
 .tabBtnActive {
   background-color: var(--brand-primary);
   border-color: var(--brand-primary);
-  color: #fffdf9;
+  color: #ffffff;
 }
 
 .orderGrid {
@@ -70,16 +70,17 @@
 }
 
 .pickupNum {
-  font-family: var(--font-serif-tc), serif;
+  font-family: var(--font-jakarta), var(--font-sans-tc), sans-serif;
   font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--brand-primary);
+  font-weight: 800;
+  color: var(--accent-coral);
 }
 
 .customerMeta {
   font-size: 0.86rem;
   color: var(--ink-secondary);
-  background-color: var(--bg-warm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
   padding: 9px 12px;
   border-radius: var(--radius-sm);
   line-height: 1.5;
@@ -118,7 +119,7 @@
 }
 
 .stockCategoryTitle {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   margin: 0 0 14px;
   padding-bottom: 8px;

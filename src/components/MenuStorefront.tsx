@@ -73,7 +73,7 @@ export default function MenuStorefront({
         <div className="container">
           <div className={styles.heroCard}>
             <div className={styles.heroContent}>
-              <div className={styles.heroEyebrow}>旺角總店・每日現磨現熬</div>
+              <div className={styles.heroEyebrow}>MONG KOK ・ FRESHLY STONE-GROUND</div>
               <h1 className={styles.heroTitle}>晚甜・港式糖水</h1>
               <p className={styles.heroLead}>
                 石磨黑芝麻糊、十年新會陳皮紅豆沙、鮮切呂宋芒楊枝甘露及手工芋圓仙草。網上預先自選甜度與配料，落單後直接到旺角專櫃憑號碼取餐，免卻現場等位。
@@ -86,7 +86,7 @@ export default function MenuStorefront({
               </div>
 
               <div className={styles.heroActions}>
-                <a href="#menu-browser" className="btn btn-primary btn-lg">
+                <a href="#menu-browser" className="btn btn-accent btn-lg">
                   立即揀糖水
                 </a>
                 {user ? (
@@ -235,6 +235,9 @@ export default function MenuStorefront({
                         className={`${styles.productCard} ${
                           isSoldOut ? styles.productCardSoldOut : ''
                         }`}
+                        onClick={() => {
+                          if (!isSoldOut) setSelectedProduct(product);
+                        }}
                       >
                         <div className={styles.cardImageWrap}>
                           <img
@@ -265,8 +268,13 @@ export default function MenuStorefront({
 
                           <div className={styles.tempRow}>
                             {product.allowed_temps.map((t) => (
-                              <span key={t} className={styles.tempPill}>
-                                可選{TEMP_LABELS[t]}
+                              <span
+                                key={t}
+                                className={`${styles.tempPill} ${
+                                  t === 'hot' ? styles.tempHot : styles.tempCold
+                                }`}
+                              >
+                                {TEMP_LABELS[t]}
                               </span>
                             ))}
                           </div>
@@ -278,9 +286,12 @@ export default function MenuStorefront({
 
                             <button
                               type="button"
-                              className="btn btn-primary btn-sm"
+                              className="btn btn-accent btn-sm"
                               disabled={isSoldOut}
-                              onClick={() => setSelectedProduct(product)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedProduct(product);
+                              }}
                               data-product-slug={product.slug}
                             >
                               {isSoldOut ? '暫時售罄' : '+ 揀甜度配料'}
@@ -300,7 +311,7 @@ export default function MenuStorefront({
           <div className={styles.floatingCartBar}>
             <button
               type="button"
-              className="btn btn-primary btn-lg tabular-nums"
+              className="btn btn-accent btn-lg tabular-nums"
               onClick={openDrawer}
               style={{ width: '100%', boxShadow: 'var(--shadow-lg)' }}
             >
